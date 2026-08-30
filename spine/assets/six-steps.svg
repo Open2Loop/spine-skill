@@ -1,54 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" role="img" aria-label="Spine six-step workflow">
-  <rect width="980" height="420" rx="28" fill="#F8FAFC"/>
-  <g font-family="Inter, Arial, sans-serif">
-    <text x="54" y="72" fill="#0F172A" font-size="34" font-weight="800">Six Mandatory Steps</text>
-    <text x="54" y="108" fill="#64748B" font-size="18">From structural understanding to disciplined execution  no step skipped.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 320" role="img" aria-label="Spine six mandatory steps">
+  <defs>
+    <linearGradient id="teal2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="320" rx="24" fill="#0B1120"/>
+
+  <text x="52" y="56" fill="#F8FAFC" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="800">Six Mandatory Steps</text>
+  <text x="52" y="84" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="16">From structural understanding to disciplined execution &#8212; no step skipped.</text>
+
+  <!-- connectors -->
+  <g stroke="#14B8A6" stroke-width="4" stroke-linecap="round" opacity="0.9">
+    <path d="M200 205 h32"/>
+    <path d="M372 205 h32"/>
+    <path d="M544 205 h32"/>
+    <path d="M716 205 h32"/>
+    <path d="M888 205 h32"/>
   </g>
-  <g transform="translate(40 148)" font-family="Inter, Arial, sans-serif" font-weight="700">
-    <g>
-      <rect width="138" height="90" rx="16" fill="#0F172A"/>
-      <text x="69" y="36" text-anchor="middle" fill="#5EEAD4" font-size="22">0</text>
-      <text x="69" y="62" text-anchor="middle" fill="#F8FAFC" font-size="14">Structure</text>
-      <text x="69" y="80" text-anchor="middle" fill="#94A3B8" font-size="11">AGE (FJHJ</text>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <!-- Step 0 -->
+    <g transform="translate(60 150)">
+      <rect width="140" height="110" rx="16" fill="#16202E" stroke="#5EEAD4" stroke-width="1.5"/>
+      <circle cx="28" cy="28" r="16" fill="url(#teal2)"/>
+      <text x="28" y="33" text-anchor="middle" fill="#0B1120" font-size="16" font-weight="800">0</text>
+      <text x="20" y="68" fill="#F8FAFC" font-size="16" font-weight="800">Structure</text>
+      <text x="20" y="88" fill="#94A3B8" font-size="11.5">Relationship map</text>
+      <text x="20" y="102" fill="#94A3B8" font-size="11.5">before any plan</text>
     </g>
-    <g transform="translate(152 0)">
-      <rect width="138" height="90" rx="16" fill="#E2E8F0"/>
-      <text x="69" y="36" text-anchor="middle" fill="#0F172A" font-size="22">1</text>
-      <text x="69" y="62" text-anchor="middle" fill="#0F172A" font-size="14">Atomic</text>
-      <text x="69" y="80" text-anchor="middle" fill="#64748B" font-size="11">*ACJC 01QJ</text>
+
+    <!-- Step 1 -->
+    <g transform="translate(232 150)">
+      <rect width="140" height="110" rx="16" fill="#16202E" stroke="#334155" stroke-width="1.5"/>
+      <circle cx="28" cy="28" r="16" fill="#1E293B" stroke="#5EEAD4" stroke-width="1.5"/>
+      <text x="28" y="33" text-anchor="middle" fill="#5EEAD4" font-size="16" font-weight="800">1</text>
+      <text x="20" y="68" fill="#F8FAFC" font-size="16" font-weight="800">Atomic</text>
+      <text x="20" y="88" fill="#94A3B8" font-size="11.5">Small, verifiable</text>
+      <text x="20" y="102" fill="#94A3B8" font-size="11.5">tasks only</text>
     </g>
-    <g transform="translate(304 0)">
-      <rect width="138" height="90" rx="16" fill="#0F172A"/>
-      <text x="69" y="36" text-anchor="middle" fill="#5EEAD4" font-size="22">2</text>
-      <text x="69" y="62" text-anchor="middle" fill="#F8FAFC" font-size="14">Tree Map</text>
-      <text x="69" y="80" text-anchor="middle" fill="#94A3B8" font-size="11">.1J7) 4,1J)</text>
+
+    <!-- Step 2 -->
+    <g transform="translate(404 150)">
+      <rect width="140" height="110" rx="16" fill="#16202E" stroke="#5EEAD4" stroke-width="1.5"/>
+      <circle cx="28" cy="28" r="16" fill="url(#teal2)"/>
+      <text x="28" y="33" text-anchor="middle" fill="#0B1120" font-size="16" font-weight="800">2</text>
+      <text x="20" y="68" fill="#F8FAFC" font-size="16" font-weight="800">Tree Map</text>
+      <text x="20" y="88" fill="#94A3B8" font-size="11.5">Numbered phases,</text>
+      <text x="20" y="102" fill="#94A3B8" font-size="11.5">explicit relations</text>
     </g>
-    <g transform="translate(456 0)">
-      <rect width="138" height="90" rx="16" fill="#E2E8F0"/>
-      <text x="69" y="36" text-anchor="middle" fill="#0F172A" font-size="22">3</text>
-      <text x="69" y="62" text-anchor="middle" fill="#0F172A" font-size="14">Phase Plan</text>
-      <text x="69" y="80" text-anchor="middle" fill="#64748B" font-size="11">.7) E1-D)</text>
+
+    <!-- Step 3 -->
+    <g transform="translate(576 150)">
+      <rect width="140" height="110" rx="16" fill="#16202E" stroke="#334155" stroke-width="1.5"/>
+      <circle cx="28" cy="28" r="16" fill="#1E293B" stroke="#5EEAD4" stroke-width="1.5"/>
+      <text x="28" y="33" text-anchor="middle" fill="#5EEAD4" font-size="16" font-weight="800">3</text>
+      <text x="20" y="68" fill="#F8FAFC" font-size="16" font-weight="800">Phase Plan</text>
+      <text x="20" y="88" fill="#94A3B8" font-size="11.5">Goal + completion</text>
+      <text x="20" y="102" fill="#94A3B8" font-size="11.5">test per phase</text>
     </g>
-    <g transform="translate(608 0)">
-      <rect width="138" height="90" rx="16" fill="#0F172A"/>
-      <text x="69" y="36" text-anchor="middle" fill="#5EEAD4" font-size="22">4</text>
-      <text x="69" y="62" text-anchor="middle" fill="#F8FAFC" font-size="14">Master Plan</text>
-      <text x="69" y="80" text-anchor="middle" fill="#94A3B8" font-size="11">.7) C(1I</text>
+
+    <!-- Step 4 -->
+    <g transform="translate(748 150)">
+      <rect width="140" height="110" rx="16" fill="#16202E" stroke="#5EEAD4" stroke-width="1.5"/>
+      <circle cx="28" cy="28" r="16" fill="url(#teal2)"/>
+      <text x="28" y="33" text-anchor="middle" fill="#0B1120" font-size="16" font-weight="800">4</text>
+      <text x="20" y="68" fill="#F8FAFC" font-size="16" font-weight="800">Master Plan</text>
+      <text x="20" y="88" fill="#94A3B8" font-size="11.5">One document,</text>
+      <text x="20" y="102" fill="#94A3B8" font-size="11.5">single source of truth</text>
     </g>
-    <g transform="translate(760 0)">
-      <rect width="138" height="90" rx="16" fill="#14B8A6"/>
-      <text x="69" y="36" text-anchor="middle" fill="#0F172A" font-size="22">5</text>
-      <text x="69" y="62" text-anchor="middle" fill="#0F172A" font-size="14">Discipline</text>
-      <text x="69" y="80" text-anchor="middle" fill="#134E4A" font-size="11">'F6('7</text>
+
+    <!-- Step 5 -->
+    <g transform="translate(920 150)">
+      <rect width="140" height="110" rx="16" fill="url(#teal2)"/>
+      <circle cx="28" cy="28" r="16" fill="#0B1120"/>
+      <text x="28" y="33" text-anchor="middle" fill="#5EEAD4" font-size="16" font-weight="800">5</text>
+      <text x="20" y="68" fill="#0B1120" font-size="16" font-weight="800">Discipline</text>
+      <text x="20" y="88" fill="#0F3B33" font-size="11.5">No drift, no</text>
+      <text x="20" y="102" fill="#0F3B33" font-size="11.5">early closure</text>
     </g>
   </g>
-  <g stroke="#14B8A6" stroke-width="5" stroke-linecap="round" fill="none">
-    <path d="M186 193h18"/>
-    <path d="M338 193h18"/>
-    <path d="M490 193h18"/>
-    <path d="M642 193h18"/>
-    <path d="M794 193h18"/>
-    <path d="M829 256c-60 70-680 70-740 0"/>
-  </g>
-  <text x="490" y="360" text-anchor="middle" fill="#0F172A" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700">SPINE_MAP.md  single source of truth, updated after every completion</text>
+
+  <text x="560" y="298" text-anchor="middle" fill="#5EEAD4" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">SPINE_MAP.md &#8212; single source of truth, updated after every completion</text>
 </svg>

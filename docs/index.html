@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spine — العمود الفقري | Execution Map for AI Agents</title>
+  <title>Spine — Execution Map for AI Agents</title>
   <meta name="description" content="Spine turns complex multi-step AI agent tasks into living tree maps with explicit phase relationships — preventing context drift on long projects.">
-  <meta property="og:title" content="Spine — العمود الفقري">
-  <meta property="og:description" content="The execution map that keeps AI agents from losing context.">
+  <meta property="og:title" content="Spine — Execution Map for AI Agents">
+  <meta property="og:description" content="The execution map that keeps AI agents from losing context on long, multi-step work.">
+  <meta property="og:image" content="assets/readme-hero.svg">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#0F172A">
   <link rel="icon" href="assets/spine-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0B1120;
@@ -27,8 +28,8 @@
       --rose: #FB7185;
       --border: rgba(148, 163, 184, 0.15);
       --radius: 16px;
-      --font: 'IBM Plex Sans Arabic', system-ui, sans-serif;
-      --mono: 'JetBrains Mono', monospace;
+      --font: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,12 +44,12 @@
       overflow-x: hidden;
     }
 
-    .en { direction: ltr; unicode-bidi: embed; }
-
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
     .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    code, .mono { font-family: var(--mono); }
 
     /* Nav */
     nav {
@@ -61,8 +62,8 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 16px 24px; max-width: 1100px; margin: 0 auto;
     }
-    .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; color: var(--text); text-decoration: none; }
-    .logo img { width: 36px; height: 36px; }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+    .logo img { width: 32px; height: 32px; }
     .nav-links { display: flex; gap: 28px; align-items: center; }
     .nav-links a { color: var(--muted); font-size: 0.95rem; font-weight: 500; text-decoration: none; }
     .nav-links a:hover { color: var(--accent); text-decoration: none; }
@@ -70,11 +71,12 @@
       display: inline-flex; align-items: center; gap: 8px;
       padding: 10px 20px; border-radius: 10px; font-weight: 600;
       font-size: 0.95rem; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s;
+      border: none; cursor: pointer;
     }
     .btn:hover { text-decoration: none; transform: translateY(-1px); }
     .btn-primary { background: var(--accent); color: #0F172A; box-shadow: 0 4px 24px rgba(45, 212, 191, 0.25); }
     .btn-primary:hover { box-shadow: 0 6px 32px rgba(45, 212, 191, 0.35); }
-    .btn-ghost { border: 1px solid var(--border); color: var(--text); }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); background: transparent; }
     .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
     /* Hero */
@@ -85,55 +87,60 @@
       background: radial-gradient(circle, rgba(45,212,191,0.08) 0%, transparent 70%);
       pointer-events: none;
     }
-    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-    .hero h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .pill {
+      font-size: 0.78rem; font-weight: 600; color: var(--accent);
+      background: rgba(45, 212, 191, 0.1); border: 1px solid rgba(45, 212, 191, 0.25);
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .hero h1 { font-size: clamp(2.25rem, 4.6vw, 3.4rem); font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
     .hero h1 .accent { color: var(--accent); }
-    .hero .subtitle { font-size: 1.15rem; color: var(--muted); margin-bottom: 12px; max-width: 520px; }
-    .hero .tagline { font-size: 0.95rem; color: var(--accent-dim); font-weight: 600; margin-bottom: 32px; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .hero-visual img { width: 100%; border-radius: var(--radius); }
+    .hero .subtitle { font-size: 1.1rem; color: var(--muted); margin-bottom: 32px; max-width: 640px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+    .hero-visual img { width: 100%; border-radius: var(--radius); display: block; }
 
     /* Sections */
     section { padding: 72px 0; }
-    section:nth-child(even) { background: var(--surface); }
+    section:nth-of-type(even) { background: var(--surface); }
     .section-label {
       display: inline-block; font-size: 0.8rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.08em;
       color: var(--accent); margin-bottom: 12px;
     }
-    h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 800; margin-bottom: 16px; }
-    .section-desc { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin-bottom: 40px; }
+    h2 { font-size: clamp(1.6rem, 2.8vw, 2.15rem); font-weight: 800; margin-bottom: 16px; }
+    .section-desc { color: var(--muted); font-size: 1.02rem; max-width: 680px; margin-bottom: 40px; }
 
     /* Problem cards */
-    .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
     .card {
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 28px;
+      border-radius: var(--radius); padding: 26px;
     }
-    .card-icon { font-size: 1.5rem; margin-bottom: 12px; }
-    .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .card-icon { font-size: 1.4rem; margin-bottom: 10px; }
+    .card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: 0.92rem; }
 
-    /* Steps */
-    .steps-visual { margin: 40px 0; }
-    .steps-visual img { width: 100%; border-radius: var(--radius); }
-
-    /* Relations */
-    .relations-visual img { width: 100%; border-radius: var(--radius); margin-top: 32px; }
+    .visual { margin: 8px 0 0; }
+    .visual img { width: 100%; border-radius: var(--radius); }
 
     /* Code block */
     .code-block {
       background: #0A0F1A; border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 24px; margin: 24px 0; overflow-x: auto;
-      font-family: var(--mono); font-size: 0.88rem; line-height: 1.8;
-      direction: ltr; text-align: left;
+      padding: 20px 24px; margin: 16px 0; overflow-x: auto;
+      font-family: var(--mono); font-size: 0.86rem; line-height: 1.85;
     }
     .code-block .comment { color: #64748B; }
     .code-block .cmd { color: var(--accent); }
 
-    /* Install tabs */
-    .install-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .install-card h3 { font-size: 1rem; margin-bottom: 12px; color: var(--accent); }
+    /* Install table */
+    .install-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--accent); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; background: var(--surface-2); }
+    tr:last-child td { border-bottom: none; }
+    td.agent { font-weight: 700; color: var(--text); white-space: normal; }
+    td code, th code { font-family: var(--mono); font-size: 0.85rem; color: #CBD5E1; }
+    .note { color: var(--muted); font-size: 0.9rem; margin-top: 16px; }
 
     /* CTA */
     .cta {
@@ -151,9 +158,9 @@
     footer a { color: var(--accent); }
 
     @media (max-width: 768px) {
-      .hero-grid, .install-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .hero { padding-top: 48px; }
+      th, td { white-space: normal; }
     }
   </style>
 </head>
@@ -163,31 +170,32 @@
   <div class="inner">
     <a href="#" class="logo">
       <img src="assets/spine-logo.svg" alt="Spine">
-      Spine · العمود الفقري
+      Spine
     </a>
     <div class="nav-links">
-      <a href="#why">لماذا</a>
-      <a href="#steps">الخطوات</a>
-      <a href="#install">التثبيت</a>
+      <a href="#why">Why</a>
+      <a href="#steps">How it works</a>
+      <a href="#install">Install</a>
       <a href="https://github.com/Open2Loop/spine-skill" class="btn btn-primary">GitHub</a>
     </div>
   </div>
 </nav>
 
 <header class="hero">
-  <div class="container hero-grid">
-    <div>
-      <p class="tagline">Cursor · Codex · Agent Skill</p>
-      <h1>خريطة تنفيذ حيّة<br>تمنع <span class="accent">فقدان السياق</span></h1>
-      <p class="subtitle">
-        Spine يحوّل أي طلب معقّد متعدد الخطوات إلى خريطة شجرية مترابطة —
-        بعلاقات صريحة، معايير اكتمال قابلة للتحقق، وملف واحد يُحدَّث بعد كل إنجاز.
-      </p>
-      <p class="subtitle en">A living execution map with explicit phase relationships — not a flat todo list.</p>
-      <div class="hero-actions">
-        <a href="https://github.com/Open2Loop/spine-skill" class="btn btn-primary">استنساخ من GitHub</a>
-        <a href="#install" class="btn btn-ghost">طريقة التثبيت</a>
-      </div>
+  <div class="container">
+    <div class="badge-row">
+      <span class="pill">Agent Skills format</span>
+      <span class="pill">MIT licensed</span>
+      <span class="pill">Claude Code · Cursor · Codex · Windsurf · Cline</span>
+    </div>
+    <h1>A living execution map<br>that prevents <span class="accent">context drift</span></h1>
+    <p class="subtitle">
+      Spine turns any complex, multi-step request into a relationship-explicit tree map — not a flat to-do list.
+      Explicit dependencies, verifiable completion criteria, and one file that stays the single source of truth.
+    </p>
+    <div class="hero-actions">
+      <a href="https://github.com/Open2Loop/spine-skill" class="btn btn-primary">View on GitHub</a>
+      <a href="#install" class="btn btn-ghost">Installation guide</a>
     </div>
     <div class="hero-visual">
       <img src="assets/readme-hero.svg" alt="Spine execution map diagram">
@@ -197,32 +205,33 @@
 
 <section id="why">
   <div class="container">
-    <span class="section-label">المشكلة</span>
-    <h2>الوكلاء لا يفشلون في الخطوة الصعبة — يفشلون في تذكّر الخيط</h2>
+    <span class="section-label">The problem</span>
+    <h2>Agents don't fail on the hard step — they fail to remember the thread</h2>
     <p class="section-desc">
-      في المهام الطويلة، الوكيل ينسى قراراً اتُّخذ قبل عشرين خطوة، لا يكتشف أن المرحلة ١٢ تعتمد على المرحلة ٥،
-      أو يُعلِن مرحلة مكتملة بينما شرطها الحقيقي لم يتحقق. Spine يحلّ هذا بخريطة خارجية مكتوبة تُراجَع قبل كل خطوة.
+      On long tasks, agents forget a decision made twenty steps ago, miss that phase 12 actually depends on phase 5,
+      or declare a phase complete while its real completion criterion was never met. Spine fixes this with an
+      external, written map the agent re-reads before every step.
     </p>
-    <div class="problem-grid">
+    <div class="grid">
       <div class="card">
         <div class="card-icon">🧵</div>
-        <h3>فقدان السياق</h3>
-        <p>قرارات مبكرة تُنسى في منتصف التنفيذ الطويل</p>
+        <h3>Context loss</h3>
+        <p>Early decisions get forgotten halfway through a long execution.</p>
       </div>
       <div class="card">
         <div class="card-icon">🔗</div>
-        <h3>تبعيات مخفية</h3>
-        <p>خطوة تعتمد فعلياً على أخرى بعيدة في الترقيم</p>
+        <h3>Hidden dependencies</h3>
+        <p>A step actually depends on another one far away in the numbering.</p>
       </div>
       <div class="card">
         <div class="card-icon">✅</div>
-        <h3>إغلاق مبكّر</h3>
-        <p>مرحلة تُعلَّم مكتملة دون تحقق معيار الاكتمال</p>
+        <h3>Premature closure</h3>
+        <p>A phase gets marked "done" without its completion criterion holding true.</p>
       </div>
       <div class="card">
         <div class="card-icon">🌀</div>
-        <h3>انحراف النطاق</h3>
-        <p>تفاصيل جانبية بعيدة عن الهدف الأصلي</p>
+        <h3>Scope drift</h3>
+        <p>Side details pull the agent away from the original goal.</p>
       </div>
     </div>
   </div>
@@ -230,62 +239,82 @@
 
 <section id="steps">
   <div class="container">
-    <span class="section-label">المنهجية</span>
-    <h2>ست خطوات إلزامية — لا تُتخطّى</h2>
+    <span class="section-label">Methodology</span>
+    <h2>Six mandatory steps — none of them optional</h2>
     <p class="section-desc">
-      من الفهم البنيوي إلى الانضباط أثناء التنفيذ. كل خطوة تُنتج مخرجاً محدداً
-      يُجمَع في النهاية في <code style="color:var(--accent);font-family:var(--mono)">SPINE_MAP.md</code>.
+      From structural understanding to execution discipline. Every step produces a specific output, all of which
+      converge into <code>SPINE_MAP.md</code>.
     </p>
-    <div class="steps-visual">
+    <div class="visual">
       <img src="assets/six-steps.svg" alt="Spine six mandatory steps">
     </div>
-    <div class="problem-grid" style="margin-top:32px">
-      <div class="card"><h3>0 — فهم بنيوي</h3><p>خريطة علاقات لما هو قائم أو المجال المفاهيمي</p></div>
-      <div class="card"><h3>1 — تفكيك ذرّي</h3><p>مهام صغيرة بمعيار تحقق واحد لكل منها</p></div>
-      <div class="card"><h3>2 — خريطة شجرية</h3><p>مراحل مرقّمة بأربعة أنواع علاقات</p></div>
-      <div class="card"><h3>3 — خطة مرحلة</h3><p>هدف + معيار اكتمال + مهام + خطوات تنفيذ</p></div>
-      <div class="card"><h3>4 — خطة كبرى</h3><p>وثيقة واحدة — مصدر الحقيقة الوحيد</p></div>
-      <div class="card"><h3>5 — انضباط</h3><p>لا انحراف، لا نسيان، لا إغلاق مبكّر</p></div>
+    <div class="grid" style="margin-top:28px">
+      <div class="card"><h3>0 — Structure</h3><p>Relationship map of what already exists, or the conceptual domain</p></div>
+      <div class="card"><h3>1 — Atomic</h3><p>Small tasks, one verifiable completion criterion each</p></div>
+      <div class="card"><h3>2 — Tree map</h3><p>Numbered phases with four explicit relationship types</p></div>
+      <div class="card"><h3>3 — Phase plan</h3><p>Goal + completion criterion + tasks + execution steps</p></div>
+      <div class="card"><h3>4 — Master plan</h3><p>One document — the single source of truth</p></div>
+      <div class="card"><h3>5 — Discipline</h3><p>No drift, no forgetting, no early closure</p></div>
     </div>
   </div>
 </section>
 
 <section id="relations">
   <div class="container">
-    <span class="section-label">العلاقات</span>
-    <h2>أربعة أنواع — ليست قائمة مسطّحة</h2>
+    <span class="section-label">Relationships</span>
+    <h2>Four types — not a flat list</h2>
     <p class="section-desc">
-      الترقيم المتسلسل ترتيب قراءة مقترح فقط. العلاقات الفعلية هي الحقيقة الملزمة
-      التي تحكم متى يصحّ البدء بأي مرحلة — وقابلة للفحص الآلي.
+      Sequential numbering is just a suggested reading order. The real, binding truth is the relationship graph —
+      and it's machine-checkable.
     </p>
-    <div class="relations-visual">
-      <img src="assets/relationship-types.svg" alt="Four relationship types">
+    <div class="visual">
+      <img src="assets/relationship-types.svg" alt="Four relationship types: depends_on, feeds, parallel_with, conflicts_with">
     </div>
   </div>
 </section>
 
 <section id="install">
   <div class="container">
-    <span class="section-label">التثبيت</span>
-    <h2>جاهز للاستخدام في دقائق</h2>
-    <div class="install-grid">
-      <div class="install-card">
-        <h3>Cursor</h3>
-        <div class="code-block"><span class="cmd">cp -R spine ~/.cursor/skills/</span></div>
-      </div>
-      <div class="install-card">
-        <h3>Codex</h3>
-        <div class="code-block"><span class="cmd">cp -R spine ~/.codex/skills/</span></div>
-      </div>
-    </div>
-    <p style="color:var(--muted);margin:24px 0 12px">ثم في أي prompt:</p>
+    <span class="section-label">Installation</span>
+    <h2>Ready in minutes, on the agent you already use</h2>
+    <p class="section-desc">Spine follows the open <a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills</a> format — a folder with a <code>SKILL.md</code> file any compatible agent can load.</p>
+
+    <p style="color:var(--muted);margin-bottom:12px;font-weight:600">One command, any agent</p>
     <div class="code-block">
-      <span class="comment"># Arabic</span><br>
-      استخدم $spine لتحويل هذه الميزة إلى SPINE_MAP.md ثم نفّذ مرحلة بمرحلة.<br><br>
-      <span class="comment"># English</span><br>
-      Use $spine to decompose this feature into SPINE_MAP.md, then execute without losing context.
+      <span class="comment"># detects your installed agents and installs automatically</span><br>
+      <span class="cmd">npx openskills install Open2Loop/spine-skill</span>
     </div>
-    <p style="color:var(--muted);margin:24px 0 12px">التحقّق الآلي من الخريطة:</p>
+
+    <p style="color:var(--muted);margin:32px 0 12px;font-weight:600">Or copy the folder manually</p>
+    <div class="code-block">
+      <span class="cmd">git clone https://github.com/Open2Loop/spine-skill.git</span>
+    </div>
+
+    <div class="install-table-wrap">
+      <table>
+        <thead>
+          <tr><th>Agent</th><th>Personal (global)</th><th>Project-local</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="agent">Claude Code</td><td><code>cp -R spine ~/.claude/skills/</code></td><td><code>cp -R spine .claude/skills/</code></td></tr>
+          <tr><td class="agent">Cursor</td><td><code>cp -R spine ~/.cursor/skills/</code></td><td><code>cp -R spine .cursor/skills/</code></td></tr>
+          <tr><td class="agent">Codex CLI</td><td><code>cp -R spine ~/.codex/skills/</code></td><td><code>cp -R spine .agents/skills/</code></td></tr>
+          <tr><td class="agent">Windsurf</td><td><code>cp -R spine ~/.windsurf/skills/</code></td><td><code>cp -R spine .windsurf/skills/</code></td></tr>
+          <tr><td class="agent">Cline (VS Code)</td><td><code>cp -R spine ~/.cline/skills/</code></td><td><code>cp -R spine .cline/skills/</code></td></tr>
+          <tr><td class="agent">Gemini CLI</td><td><code>cp -R spine ~/.gemini/skills/</code></td><td><code>cp -R spine .gemini/skills/</code></td></tr>
+          <tr><td class="agent">OpenCode</td><td><code>cp -R spine ~/.opencode/skills/</code></td><td><code>cp -R spine .opencode/skills/</code></td></tr>
+          <tr><td class="agent">Any AGENTS.md agent</td><td>—</td><td><code>cp -R spine .agents/skills/</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Not listed? Copy <code>spine/</code> into <code>.agents/skills/</code> in your project root — the vendor-neutral fallback several agents already read — or check your agent's own skills documentation.</p>
+
+    <p style="color:var(--muted);margin:32px 0 12px;font-weight:600">Then, in any prompt</p>
+    <div class="code-block">
+      Use $spine to decompose this feature into SPINE_MAP.md, then execute phase by phase without losing context.
+    </div>
+
+    <p style="color:var(--muted);margin:32px 0 12px;font-weight:600">Validate a map</p>
     <div class="code-block">
       <span class="cmd">python3 spine/scripts/validate_map.py SPINE_MAP.md</span>
     </div>
@@ -294,41 +323,41 @@
 
 <section>
   <div class="container">
-    <span class="section-label">المحتوى</span>
-    <h2>ما يأتي مع المهارة</h2>
-    <div class="problem-grid">
+    <span class="section-label">Contents</span>
+    <h2>What ships with the skill</h2>
+    <div class="grid">
       <div class="card">
         <h3>SKILL.md</h3>
-        <p>التعليمات الأساسية — عربي وإنجليزي</p>
+        <p>The core runtime instructions the agent loads.</p>
       </div>
       <div class="card">
         <h3>roadmap-template.md</h3>
-        <p>قالب جاهز للنسخ كـ SPINE_MAP.md</p>
+        <p>Blank template — copy it to <code style="color:var(--accent)">SPINE_MAP.md</code>.</p>
       </div>
       <div class="card">
         <h3>example-user-flow-map.md</h3>
-        <p>مثال كامل: تسجيل عبر رقم الجوال</p>
+        <p>A complete worked example: phone-number signup.</p>
       </div>
       <div class="card">
         <h3>validate_map.py</h3>
-        <p>فحص الحلقات، التبعيات، الإغلاق المبكّر</p>
+        <p>Checks for cycles, missing dependencies, premature closure.</p>
       </div>
       <div class="card">
         <h3>methodology.md</h3>
-        <p>مرجع عميق: حلقات، تنفيذ متوازي، استرجاع السياق</p>
+        <p>Deep reference: cycles, parallel agents, context recovery.</p>
       </div>
       <div class="card">
         <h3>agents/openai.yaml</h3>
-        <p>بيانات واجهة الوكيل</p>
+        <p>Agent interface metadata.</p>
       </div>
     </div>
   </div>
 </section>
 
 <div class="cta">
-  <h2>ابدأ بخريطة — لا بقائمة مهام</h2>
-  <p>Spine · العمود الفقري — by Open2Loop</p>
-  <a href="https://github.com/Open2Loop/spine-skill" class="btn btn-primary">عرض على GitHub</a>
+  <h2>Start with a map — not a to-do list</h2>
+  <p>Spine — by Open2Loop</p>
+  <a href="https://github.com/Open2Loop/spine-skill" class="btn btn-primary">View on GitHub</a>
 </div>
 
 <footer>
