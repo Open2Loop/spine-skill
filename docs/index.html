@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spine — العمود الفقري | Execution Map for AI Agents</title>
+  <meta name="description" content="Spine turns complex multi-step AI agent tasks into living tree maps with explicit phase relationships — preventing context drift on long projects.">
+  <meta property="og:title" content="Spine — العمود الفقري">
+  <meta property="og:description" content="The execution map that keeps AI agents from losing context.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="icon" href="assets/spine-logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-2: #1E293B;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #2DD4BF;
+      --accent-dim: #14B8A6;
+      --blue: #38BDF8;
+      --purple: #A78BFA;
+      --rose: #FB7185;
+      --border: rgba(148, 163, 184, 0.15);
+      --radius: 16px;
+      --font: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .en { direction: ltr; unicode-bidi: embed; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 24px; max-width: 1100px; margin: 0 auto;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; color: var(--text); text-decoration: none; }
+    .logo img { width: 36px; height: 36px; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { color: var(--muted); font-size: 0.95rem; font-weight: 500; text-decoration: none; }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 20px; border-radius: 10px; font-weight: 600;
+      font-size: 0.95rem; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #0F172A; box-shadow: 0 4px 24px rgba(45, 212, 191, 0.25); }
+    .btn-primary:hover { box-shadow: 0 6px 32px rgba(45, 212, 191, 0.35); }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero */
+    .hero { padding: 80px 0 60px; position: relative; }
+    .hero::before {
+      content: ''; position: absolute; top: -100px; right: -200px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(45,212,191,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .hero h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+    .hero h1 .accent { color: var(--accent); }
+    .hero .subtitle { font-size: 1.15rem; color: var(--muted); margin-bottom: 12px; max-width: 520px; }
+    .hero .tagline { font-size: 0.95rem; color: var(--accent-dim); font-weight: 600; margin-bottom: 32px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-visual img { width: 100%; border-radius: var(--radius); }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    section:nth-child(even) { background: var(--surface); }
+    .section-label {
+      display: inline-block; font-size: 0.8rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent); margin-bottom: 12px;
+    }
+    h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 800; margin-bottom: 16px; }
+    .section-desc { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin-bottom: 40px; }
+
+    /* Problem cards */
+    .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+    }
+    .card-icon { font-size: 1.5rem; margin-bottom: 12px; }
+    .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Steps */
+    .steps-visual { margin: 40px 0; }
+    .steps-visual img { width: 100%; border-radius: var(--radius); }
+
+    /* Relations */
+    .relations-visual img { width: 100%; border-radius: var(--radius); margin-top: 32px; }
+
+    /* Code block */
+    .code-block {
+      background: #0A0F1A; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; margin: 24px 0; overflow-x: auto;
+      font-family: var(--mono); font-size: 0.88rem; line-height: 1.8;
+      direction: ltr; text-align: left;
+    }
+    .code-block .comment { color: #64748B; }
+    .code-block .cmd { color: var(--accent); }
+
+    /* Install tabs */
+    .install-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .install-card h3 { font-size: 1rem; margin-bottom: 12px; color: var(--accent); }
+
+    /* CTA */
+    .cta {
+      text-align: center; padding: 80px 24px;
+      background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+    }
+    .cta h2 { margin-bottom: 16px; }
+    .cta p { color: var(--muted); margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 40px 24px;
+      text-align: center; color: var(--muted); font-size: 0.9rem;
+    }
+    footer a { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      .hero-grid, .install-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding-top: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <a href="#" class="logo">
+      <img src="assets/spine-logo.svg" alt="Spine">
+      Spine · العمود الفقري
+    </a>
+    <div class="nav-links">
+      <a href="#why">لماذا</a>
+      <a href="#steps">الخطوات</a>
+      <a href="#install">التثبيت</a>
+      <a href="https://github.com/Open2Loop/spine-skill" class="btn btn-primary">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="tagline">Cursor · Codex · Agent Skill</p>
+      <h1>خريطة تنفيذ حيّة<br>تمنع <span class="accent">فقدان السياق</span></h1>
+      <p class="subtitle">
+        Spine يحوّل أي طلب معقّد متعدد الخطوات إلى خريطة شجرية مترابطة —
+        بعلاقات صريحة، معايير اكتمال قابلة للتحقق، وملف واحد يُحدَّث بعد كل إنجاز.
+      </p>
+      <p class="subtitle en">A living execution map with explicit phase relationships — not a flat todo list.</p>
+      <div class="hero-actions">
+        <a href="https://github.com/Open2Loop/spine-skill" class="btn btn-primary">استنساخ من GitHub</a>
+        <a href="#install" class="btn btn-ghost">طريقة التثبيت</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="assets/readme-hero.svg" alt="Spine execution map diagram">
+    </div>
+  </div>
+</header>
+
+<section id="why">
+  <div class="container">
+    <span class="section-label">المشكلة</span>
+    <h2>الوكلاء لا يفشلون في الخطوة الصعبة — يفشلون في تذكّر الخيط</h2>
+    <p class="section-desc">
+      في المهام الطويلة، الوكيل ينسى قراراً اتُّخذ قبل عشرين خطوة، لا يكتشف أن المرحلة ١٢ تعتمد على المرحلة ٥،
+      أو يُعلِن مرحلة مكتملة بينما شرطها الحقيقي لم يتحقق. Spine يحلّ هذا بخريطة خارجية مكتوبة تُراجَع قبل كل خطوة.
+    </p>
+    <div class="problem-grid">
+      <div class="card">
+        <div class="card-icon">🧵</div>
+        <h3>فقدان السياق</h3>
+        <p>قرارات مبكرة تُنسى في منتصف التنفيذ الطويل</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔗</div>
+        <h3>تبعيات مخفية</h3>
+        <p>خطوة تعتمد فعلياً على أخرى بعيدة في الترقيم</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">✅</div>
+        <h3>إغلاق مبكّر</h3>
+        <p>مرحلة تُعلَّم مكتملة دون تحقق معيار الاكتمال</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌀</div>
+        <h3>انحراف النطاق</h3>
+        <p>تفاصيل جانبية بعيدة عن الهدف الأصلي</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="container">
+    <span class="section-label">المنهجية</span>
+    <h2>ست خطوات إلزامية — لا تُتخطّى</h2>
+    <p class="section-desc">
+      من الفهم البنيوي إلى الانضباط أثناء التنفيذ. كل خطوة تُنتج مخرجاً محدداً
+      يُجمَع في النهاية في <code style="color:var(--accent);font-family:var(--mono)">SPINE_MAP.md</code>.
+    </p>
+    <div class="steps-visual">
+      <img src="assets/six-steps.svg" alt="Spine six mandatory steps">
+    </div>
+    <div class="problem-grid" style="margin-top:32px">
+      <div class="card"><h3>0 — فهم بنيوي</h3><p>خريطة علاقات لما هو قائم أو المجال المفاهيمي</p></div>
+      <div class="card"><h3>1 — تفكيك ذرّي</h3><p>مهام صغيرة بمعيار تحقق واحد لكل منها</p></div>
+      <div class="card"><h3>2 — خريطة شجرية</h3><p>مراحل مرقّمة بأربعة أنواع علاقات</p></div>
+      <div class="card"><h3>3 — خطة مرحلة</h3><p>هدف + معيار اكتمال + مهام + خطوات تنفيذ</p></div>
+      <div class="card"><h3>4 — خطة كبرى</h3><p>وثيقة واحدة — مصدر الحقيقة الوحيد</p></div>
+      <div class="card"><h3>5 — انضباط</h3><p>لا انحراف، لا نسيان، لا إغلاق مبكّر</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="relations">
+  <div class="container">
+    <span class="section-label">العلاقات</span>
+    <h2>أربعة أنواع — ليست قائمة مسطّحة</h2>
+    <p class="section-desc">
+      الترقيم المتسلسل ترتيب قراءة مقترح فقط. العلاقات الفعلية هي الحقيقة الملزمة
+      التي تحكم متى يصحّ البدء بأي مرحلة — وقابلة للفحص الآلي.
+    </p>
+    <div class="relations-visual">
+      <img src="assets/relationship-types.svg" alt="Four relationship types">
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="container">
+    <span class="section-label">التثبيت</span>
+    <h2>جاهز للاستخدام في دقائق</h2>
+    <div class="install-grid">
+      <div class="install-card">
+        <h3>Cursor</h3>
+        <div class="code-block"><span class="cmd">cp -R spine ~/.cursor/skills/</span></div>
+      </div>
+      <div class="install-card">
+        <h3>Codex</h3>
+        <div class="code-block"><span class="cmd">cp -R spine ~/.codex/skills/</span></div>
+      </div>
+    </div>
+    <p style="color:var(--muted);margin:24px 0 12px">ثم في أي prompt:</p>
+    <div class="code-block">
+      <span class="comment"># Arabic</span><br>
+      استخدم $spine لتحويل هذه الميزة إلى SPINE_MAP.md ثم نفّذ مرحلة بمرحلة.<br><br>
+      <span class="comment"># English</span><br>
+      Use $spine to decompose this feature into SPINE_MAP.md, then execute without losing context.
+    </div>
+    <p style="color:var(--muted);margin:24px 0 12px">التحقّق الآلي من الخريطة:</p>
+    <div class="code-block">
+      <span class="cmd">python3 spine/scripts/validate_map.py SPINE_MAP.md</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <span class="section-label">المحتوى</span>
+    <h2>ما يأتي مع المهارة</h2>
+    <div class="problem-grid">
+      <div class="card">
+        <h3>SKILL.md</h3>
+        <p>التعليمات الأساسية — عربي وإنجليزي</p>
+      </div>
+      <div class="card">
+        <h3>roadmap-template.md</h3>
+        <p>قالب جاهز للنسخ كـ SPINE_MAP.md</p>
+      </div>
+      <div class="card">
+        <h3>example-user-flow-map.md</h3>
+        <p>مثال كامل: تسجيل عبر رقم الجوال</p>
+      </div>
+      <div class="card">
+        <h3>validate_map.py</h3>
+        <p>فحص الحلقات، التبعيات، الإغلاق المبكّر</p>
+      </div>
+      <div class="card">
+        <h3>methodology.md</h3>
+        <p>مرجع عميق: حلقات، تنفيذ متوازي، استرجاع السياق</p>
+      </div>
+      <div class="card">
+        <h3>agents/openai.yaml</h3>
+        <p>بيانات واجهة الوكيل</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>ابدأ بخريطة — لا بقائمة مهام</h2>
+  <p>Spine · العمود الفقري — by Open2Loop</p>
+  <a href="https://github.com/Open2Loop/spine-skill" class="btn btn-primary">عرض على GitHub</a>
+</div>
+
+<footer>
+  <p>MIT License · <a href="https://github.com/Open2Loop/spine-skill">Open2Loop/spine-skill</a></p>
+</footer>
+
+</body>
+</html>

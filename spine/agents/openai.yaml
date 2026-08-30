@@ -1,0 +1,7 @@
+interface:
+  display_name: "Spine"
+  short_description: "Tree-map execution discipline for long AI agent tasks"
+  icon_small: "./assets/spine-logo.svg"
+  icon_large: "./assets/spine-logo.svg"
+  brand_color: "#2DD4BF"
+  default_prompt: "Use $spine to decompose this multi-step task into a living SPINE_MAP.md with explicit phase relationships, then execute without losing context."

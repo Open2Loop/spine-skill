@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Spine logo">
+  <defs>
+    <linearGradient id="spineGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0F172A"/>
+  <g fill="url(#spineGrad)">
+    <ellipse cx="32" cy="10" rx="7" ry="5"/>
+    <ellipse cx="32" cy="22" rx="8" ry="5"/>
+    <ellipse cx="32" cy="34" rx="8" ry="5"/>
+    <ellipse cx="32" cy="46" rx="7" ry="5"/>
+    <ellipse cx="32" cy="56" rx="5" ry="4"/>
+  </g>
+  <g stroke="#5EEAD4" stroke-width="1.5" fill="none" opacity="0.5">
+    <path d="M20 16 L44 28"/>
+    <path d="M44 16 L20 28"/>
+    <path d="M18 40 L46 52"/>
+  </g>
+</svg>

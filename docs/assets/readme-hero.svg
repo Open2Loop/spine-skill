@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Spine  execution map for AI agents">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1120"/>
+      <stop offset="0.55" stop-color="#111827"/>
+      <stop offset="1" stop-color="#0C1A1F"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="560" rx="42" fill="url(#bg)"/>
+  <g opacity="0.12" stroke="#E2E8F0" stroke-width="1">
+    <path d="M80 92h1040M80 168h1040M80 244h1040M80 320h1040M80 396h1040M80 472h1040"/>
+    <path d="M156 64v432M288 64v432M420 64v432M552 64v432M684 64v432M816 64v432M948 64v432M1080 64v432"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="90" y="92" width="440" height="376" rx="28" fill="#F8FAFC"/>
+    <text x="132" y="168" fill="#0F172A" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="800">Spine</text>
+    <text x="136" y="212" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600">'D9EH/ 'DAB1J · Execution Map</text>
+    <text x="136" y="252" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="17">One living map. Zero context drift.</text>
+    <rect x="136" y="290" width="320" height="14" rx="7" fill="#0F172A"/>
+    <rect x="136" y="322" width="260" height="14" rx="7" fill="url(#teal)"/>
+    <rect x="136" y="354" width="290" height="14" rx="7" fill="#0F172A"/>
+    <rect x="136" y="386" width="200" height="14" rx="7" fill="url(#teal)"/>
+    <rect x="136" y="418" width="240" height="14" rx="7" fill="#0F172A"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-weight="700" text-anchor="middle">
+    <g transform="translate(620 140)">
+      <rect x="-58" y="-38" width="116" height="76" rx="16" fill="url(#teal)"/>
+      <text y="8" fill="#0F172A" font-size="20">0</text>
+      <text x="0" y="62" fill="#E2E8F0" font-size="15">Structure</text>
+    </g>
+    <g transform="translate(760 140)">
+      <rect x="-58" y="-38" width="116" height="76" rx="16" fill="#F8FAFC"/>
+      <text y="8" fill="#0F172A" font-size="20">12</text>
+      <text x="0" y="62" fill="#E2E8F0" font-size="15">Decompose</text>
+    </g>
+    <g transform="translate(900 140)">
+      <rect x="-58" y="-38" width="116" height="76" rx="16" fill="url(#teal)"/>
+      <text y="8" fill="#0F172A" font-size="20">3</text>
+      <text x="0" y="62" fill="#E2E8F0" font-size="15">Plan</text>
+    </g>
+    <g transform="translate(690 310)">
+      <rect x="-58" y="-38" width="116" height="76" rx="16" fill="#F8FAFC"/>
+      <text y="8" fill="#0F172A" font-size="20">45</text>
+      <text x="0" y="62" fill="#E2E8F0" font-size="15">Execute</text>
+    </g>
+    <g transform="translate(830 310)">
+      <rect x="-58" y="-38" width="116" height="76" rx="16" fill="url(#teal)"/>
+      <text y="8" fill="#0F172A" font-size="20"></text>
+      <text x="0" y="62" fill="#E2E8F0" font-size="15">Validate</text>
+    </g>
+  </g>
+  <g stroke="#5EEAD4" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.85">
+    <path d="M678 140h24"/>
+    <path d="M818 140h24"/>
+    <path d="M900 196 L748 274"/>
+    <path d="M748 310h24"/>
+  </g>
+  <text x="760" y="500" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600">depends_on · feeds · parallel_with · conflicts_with</text>
+</svg>

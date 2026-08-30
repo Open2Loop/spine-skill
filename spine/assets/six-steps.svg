@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" role="img" aria-label="Spine six-step workflow">
+  <rect width="980" height="420" rx="28" fill="#F8FAFC"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="54" y="72" fill="#0F172A" font-size="34" font-weight="800">Six Mandatory Steps</text>
+    <text x="54" y="108" fill="#64748B" font-size="18">From structural understanding to disciplined execution  no step skipped.</text>
+  </g>
+  <g transform="translate(40 148)" font-family="Inter, Arial, sans-serif" font-weight="700">
+    <g>
+      <rect width="138" height="90" rx="16" fill="#0F172A"/>
+      <text x="69" y="36" text-anchor="middle" fill="#5EEAD4" font-size="22">0</text>
+      <text x="69" y="62" text-anchor="middle" fill="#F8FAFC" font-size="14">Structure</text>
+      <text x="69" y="80" text-anchor="middle" fill="#94A3B8" font-size="11">AGE (FJHJ</text>
+    </g>
+    <g transform="translate(152 0)">
+      <rect width="138" height="90" rx="16" fill="#E2E8F0"/>
+      <text x="69" y="36" text-anchor="middle" fill="#0F172A" font-size="22">1</text>
+      <text x="69" y="62" text-anchor="middle" fill="#0F172A" font-size="14">Atomic</text>
+      <text x="69" y="80" text-anchor="middle" fill="#64748B" font-size="11">*ACJC 01QJ</text>
+    </g>
+    <g transform="translate(304 0)">
+      <rect width="138" height="90" rx="16" fill="#0F172A"/>
+      <text x="69" y="36" text-anchor="middle" fill="#5EEAD4" font-size="22">2</text>
+      <text x="69" y="62" text-anchor="middle" fill="#F8FAFC" font-size="14">Tree Map</text>
+      <text x="69" y="80" text-anchor="middle" fill="#94A3B8" font-size="11">.1J7) 4,1J)</text>
+    </g>
+    <g transform="translate(456 0)">
+      <rect width="138" height="90" rx="16" fill="#E2E8F0"/>
+      <text x="69" y="36" text-anchor="middle" fill="#0F172A" font-size="22">3</text>
+      <text x="69" y="62" text-anchor="middle" fill="#0F172A" font-size="14">Phase Plan</text>
+      <text x="69" y="80" text-anchor="middle" fill="#64748B" font-size="11">.7) E1-D)</text>
+    </g>
+    <g transform="translate(608 0)">
+      <rect width="138" height="90" rx="16" fill="#0F172A"/>
+      <text x="69" y="36" text-anchor="middle" fill="#5EEAD4" font-size="22">4</text>
+      <text x="69" y="62" text-anchor="middle" fill="#F8FAFC" font-size="14">Master Plan</text>
+      <text x="69" y="80" text-anchor="middle" fill="#94A3B8" font-size="11">.7) C(1I</text>
+    </g>
+    <g transform="translate(760 0)">
+      <rect width="138" height="90" rx="16" fill="#14B8A6"/>
+      <text x="69" y="36" text-anchor="middle" fill="#0F172A" font-size="22">5</text>
+      <text x="69" y="62" text-anchor="middle" fill="#0F172A" font-size="14">Discipline</text>
+      <text x="69" y="80" text-anchor="middle" fill="#134E4A" font-size="11">'F6('7</text>
+    </g>
+  </g>
+  <g stroke="#14B8A6" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M186 193h18"/>
+    <path d="M338 193h18"/>
+    <path d="M490 193h18"/>
+    <path d="M642 193h18"/>
+    <path d="M794 193h18"/>
+    <path d="M829 256c-60 70-680 70-740 0"/>
+  </g>
+  <text x="490" y="360" text-anchor="middle" fill="#0F172A" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700">SPINE_MAP.md  single source of truth, updated after every completion</text>
+</svg>
